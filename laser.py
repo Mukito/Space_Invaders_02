@@ -1,32 +1,17 @@
 import pygame
-import os
-
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 class Laser(pygame.sprite.Sprite):
-    def __init__(self, pos, speed, screen_height, color=(255, 255, 0), size=(4,20)):
-
-        """
-        Inicializa o laser.
-
-        :param pos: Posição inicial do laser (x, y).
-        :param speed: Velocidade de movimento do laser.
-        :param screen_height: Altura da tela para verificar limites.
-        :param color: Cor do laser, padrão é amarelo.
-        :param size: Tamanho do laser, padrão é (4, 20).
-        """
+    def __init__(self, pos, speed=-620, screen_height=800, color=(255, 245, 90), size=(5, 19)):
         super().__init__()
-        self.image = pygame.Surface(size)
-        self.image.fill(color)                              # Preenche a superficie com a cor amarela
-        self.rect = self.image.get_rect(center = pos)
-        self.speed = speed
-        self.height_y_constraint = screen_height
+        self.image = pygame.Surface(size, pygame.SRCALPHA)
+        pygame.draw.rect(self.image, color, (1, 0, size[0]-2, size[1]), border_radius=2)
+        self.rect = self.image.get_rect(center=pos)
+        self.y = float(self.rect.y)
+        self.speed = float(speed)
+        self.screen_height = screen_height
 
-    def check_bounds(self):
-        #verifica se o laser saiu da tela
-        if self.rect.y <= -50 or self.rect.y >= self.height_y_constraint + 50:
-            self.kill()             # print("Laser saiu pela parte superior")
-
-    def update(self):
-        self.rect.y += self.speed   # move o laser
-        self.check_bounds()         # Verifica se deve ser destruido    
+    def update(self, dt):
+        self.y += self.speed * dt
+        self.rect.y = round(self.y)
+        if self.rect.bottom < 0 or self.rect.top > self.screen_height:
+            self.kill()

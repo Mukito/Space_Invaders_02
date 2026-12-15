@@ -1,2 +1,5 @@
 # Ignora a pasta do ambiente virtual
 venv/
+high_score.json
+__pycache__/
+*.py[cod]
