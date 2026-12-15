@@ -1,4 +1,10 @@
 # Operação Sentinela: O Eco do Vazio
+<img width="940" height="936" alt="image" src="https://github.com/user-attachments/assets/c0e5a553-650a-4cd5-b928-437739f15ffe" />
+### 1
+<img width="945" height="930" alt="image" src="https://github.com/user-attachments/assets/3b170946-4ba5-4ce6-8f16-b1171404a527" />
+
+### Celular
+<img width="720" height="1370" alt="Navi_Celu" src="https://github.com/user-attachments/assets/705a746a-a886-457b-ac7d-e33be61ec6d5" />
 
 Uma reimaginação arcade de Space Invaders em Python e Pygame. A Valkyrie-01 precisa conter cinco ondas da Frota Xylar antes que a linha de defesa orbital caia.
 
